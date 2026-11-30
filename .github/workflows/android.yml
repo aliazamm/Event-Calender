@@ -3,18 +3,15 @@ name: Build Event Calender APK
 
 on:
   workflow_dispatch:
-
   push:
     branches:
       - main
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Source
         uses: actions/checkout@v4
 
@@ -29,8 +26,14 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Event Calender APK
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Check Gradle Version
+        run: gradle --version
+
+      - name: Show Kotlin Dependencies
+        run: gradle :app:dependencies --configuration debugRuntimeClasspath
+
+      - name: Build APK
+        run: gradle --no-daemon :app:assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
